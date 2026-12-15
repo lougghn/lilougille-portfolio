@@ -1,6 +1,8 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import Image from 'next/image'
+import { motion } from 'motion/react'
 
 export function TiltPortrait() {
   const ref = useRef<HTMLDivElement>(null)
@@ -32,7 +34,7 @@ export function TiltPortrait() {
 
   return (
     <div
-      className="flex flex-col items-start gap-6 sm:flex-row sm:items-center"
+      className="flex flex-col items-center gap-5 sm:flex-row sm:items-center"
       style={{ perspective: '1100px' }}
     >
       <div
@@ -40,31 +42,30 @@ export function TiltPortrait() {
         onMouseMove={handleMove}
         onMouseEnter={handleEnter}
         onMouseLeave={handleLeave}
-        className="group relative h-72 w-56 shrink-0 cursor-pointer transition-transform duration-300 ease-out [transform-style:preserve-3d]"
+        className="group relative h-52 w-40 shrink-0 transition-transform duration-300 ease-out [transform-style:preserve-3d]"
         style={{ transform }}
       >
         {/* Floating gold frame behind */}
-        <span
+        <motion.span
           aria-hidden
-          className="absolute -inset-3 rounded-2xl border border-gold/40"
+          animate={{ rotate: [0, 1.5, 0, -1.5, 0] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -inset-2 rounded-2xl border border-gold/55"
           style={{ transform: 'translateZ(-40px)' }}
-        />
-        <span
-          aria-hidden
-          className="absolute -bottom-4 -right-4 h-24 w-24 rounded-2xl bg-gold/10 blur-2xl"
-          style={{ transform: 'translateZ(-60px)' }}
         />
 
         {/* Photo card */}
         <div
-          className="relative h-full w-full overflow-hidden rounded-2xl border border-border/70 shadow-2xl shadow-black/40"
+          className="relative h-full w-full overflow-hidden rounded-2xl border border-border/70 shadow-xl shadow-black/30"
           style={{ transform: 'translateZ(30px)' }}
         >
           <span className="absolute inset-x-0 top-0 z-20 h-px gold-line" />
-          <img
-            src="https://lilougille.com/lilou-portrait-cutout.png"
+          <Image
+            src="/lilou-portrait-new.png"
             alt="Portrait de Lilou Gille"
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+            fill
+            sizes="160px"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
           />
 
           {/* Subtle bottom gradient for text contrast */}

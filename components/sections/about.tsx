@@ -1,6 +1,7 @@
 'use client'
 
 import { Reveal, SectionLabel, WordReveal, Sparkle } from '@/components/motion-primitives'
+import { TiltPortrait } from '@/components/tilt-portrait'
 
 const paragraphs = [
   "Je suis actuellement étudiante à l'ISTC – Université Catholique de Lille en Licence de Droit, Économie et Gestion de la Communication.",
@@ -12,6 +13,9 @@ const paragraphs = [
 export function About() {
   return (
     <section id="about" className="relative mx-auto max-w-7xl px-6 py-28 lg:px-10 lg:py-40">
+      <div className="mb-14 flex justify-center lg:mb-20">
+        <TiltPortrait />
+      </div>
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <SectionLabel>À propos</SectionLabel>

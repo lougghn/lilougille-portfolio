@@ -3,7 +3,6 @@
 import { motion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { ArrowDown } from 'lucide-react'
-import Image from 'next/image'
 import { ParticleNetwork } from '@/components/particle-network'
 import { WordReveal, Sparkle } from '@/components/motion-primitives'
 
@@ -36,9 +35,9 @@ export function Hero() {
 
       <motion.div
         style={{ y, opacity }}
-        className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-28 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)] lg:gap-16 lg:px-10 lg:py-32"
+        className="relative z-10 mx-auto flex w-full max-w-5xl justify-center px-6 py-28 lg:px-10 lg:py-32"
       >
-        <div className="text-center lg:text-left">
+        <div className="w-full text-center">
         <motion.span
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -52,7 +51,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: easeLuxe, delay: 0.3 }}
-          className="flex items-center justify-center gap-3 font-heading text-lg italic text-sand sm:text-xl md:text-2xl lg:justify-start"
+          className="flex items-center justify-center gap-3 font-heading text-lg italic text-sand sm:text-xl md:text-2xl"
         >
           <Sparkle size={16} />
           <span>
@@ -75,7 +74,7 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, ease: easeLuxe, delay: 0.85 }}
-          className="mx-auto mt-6 max-w-2xl text-sm uppercase tracking-luxe text-muted-foreground sm:text-base lg:mx-0"
+          className="mx-auto mt-6 max-w-2xl text-sm uppercase tracking-luxe text-muted-foreground sm:text-base"
         >
           Étudiante en Droit, Économie et Gestion de la Communication
           <span className="mt-2 block text-gold">
@@ -83,7 +82,7 @@ export function Hero() {
           </span>
         </motion.p>
 
-        <div className="mx-auto mt-10 max-w-2xl lg:mx-0">
+        <div className="mx-auto mt-10 max-w-2xl">
           <WordReveal
             text="Observer. Comprendre. Anticiper. Depuis toujours, je regarde au-delà de ce qui est visible — pour saisir les mécanismes qui influencent les comportements et façonnent les imaginaires."
             className="text-pretty text-base leading-relaxed text-foreground/80 md:text-lg"
@@ -95,7 +94,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: easeLuxe, delay: 1.5 }}
-          className="mt-12 flex justify-center lg:justify-start"
+          className="mt-12 flex justify-center"
         >
           <a
             href="#about"
@@ -106,23 +105,6 @@ export function Hero() {
           </a>
         </motion.div>
         </div>
-        <motion.figure
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: easeLuxe, delay: 0.7 }}
-          className="order-first mx-auto w-full max-w-[14rem] lg:order-last lg:max-w-md"
-        >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border/70 bg-card shadow-2xl">
-            <Image
-              src="/lilou-portrait-new.png"
-              alt="Portrait de Lilou Gille"
-              fill
-              priority
-              sizes="(max-width: 1024px) 224px, 32vw"
-              className="object-cover object-top"
-            />
-          </div>
-        </motion.figure>
       </motion.div>
 
       <motion.div
