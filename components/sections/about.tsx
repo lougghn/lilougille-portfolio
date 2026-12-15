@@ -1,7 +1,6 @@
 'use client'
 
 import { Reveal, SectionLabel, WordReveal, Sparkle } from '@/components/motion-primitives'
-import { TiltPortrait } from '@/components/tilt-portrait'
 
 const paragraphs = [
   "Je suis actuellement étudiante à l'ISTC – Université Catholique de Lille en Licence de Droit, Économie et Gestion de la Communication.",
@@ -30,9 +29,6 @@ export function About() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.3} className="mt-10">
-            <TiltPortrait />
-          </Reveal>
         </div>
 
         <div className="lg:col-span-7">

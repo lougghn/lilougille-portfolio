@@ -10,6 +10,8 @@ export async function Productions() {
       title: entry.data.title,
       org: entry.data.org,
       img: entry.data.img,
+      backImg: entry.data.backImg,
+      document: entry.data.document,
       layout: entry.data.layout,
       categories: entry.data.categories,
     }))

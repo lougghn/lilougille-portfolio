@@ -20,7 +20,9 @@ type Category =
 type Project = {
   title: string
   org: string
-  img: string
+  img?: string
+  backImg?: string
+  document?: string
   layout: 'portrait' | 'landscape'
   categories: Category[]
 }
@@ -93,13 +95,40 @@ export function ProductionsGrid({ projects }: { projects: Project[] }) {
                     : 'aspect-[210/297]'
                 }`}
               >
-                <Image
-                  src={project.img}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+                {project.img ? (
+                  project.backImg ? (
+                    <div className="grid h-full grid-cols-2">
+                      {[project.img, project.backImg].map((src, index) => (
+                        <div key={src} className="relative h-full overflow-hidden">
+                          <Image
+                            src={src}
+                            alt={`${project.title} — ${index === 0 ? 'recto' : 'verso'}`}
+                            fill
+                            sizes="(max-width: 768px) 50vw, 17vw"
+                            className="object-cover transition-transform duration-700 group-hover:scale-105"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <Image
+                      src={project.img}
+                      alt={project.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  )
+                ) : (
+                  <div className="flex h-full flex-col justify-between bg-card p-6 text-card-foreground">
+                    <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                      Dossier PDF
+                    </span>
+                    <p className="max-w-[20ch] font-heading text-3xl leading-tight text-foreground text-balance">
+                      À parcourir
+                    </p>
+                  </div>
+                )}
                 {project.layout === 'portrait' && (
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent opacity-90" />
                 )}
@@ -125,6 +154,17 @@ export function ProductionsGrid({ projects }: { projects: Project[] }) {
                   {project.title}
                 </h3>
                 <p className="text-sm text-muted-foreground">{project.org}</p>
+                {project.document && (
+                  <a
+                    href={project.document}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ouvrir le dossier PDF « ${project.title} » dans un nouvel onglet`}
+                    className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-foreground underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold"
+                  >
+                    Ouvrir le dossier PDF
+                  </a>
+                )}
               </div>
             </motion.article>
           ))}
