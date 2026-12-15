@@ -62,9 +62,9 @@ export function TiltPortrait() {
         >
           <span className="absolute inset-x-0 top-0 z-20 h-px gold-line" />
           <img
-            src="/lilou-photo.png"
+            src="https://lilougille.com/lilou-portrait-cutout.png"
             alt="Portrait de Lilou Gille"
-            className="h-full w-full object-cover object-top grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
           />
 
           {/* Subtle bottom gradient for text contrast */}
