@@ -13,6 +13,9 @@ const paragraphs = [
 export function About() {
   return (
     <section id="about" className="relative mx-auto max-w-7xl px-6 py-28 lg:px-10 lg:py-40">
+      <div className="mb-14 flex justify-center lg:mb-20">
+        <TiltPortrait />
+      </div>
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <SectionLabel>À propos</SectionLabel>
@@ -30,9 +33,6 @@ export function About() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.3} className="mt-10">
-            <TiltPortrait />
-          </Reveal>
         </div>
 
         <div className="lg:col-span-7">
