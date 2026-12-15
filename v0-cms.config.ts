@@ -30,5 +30,18 @@ export default defineConfig({
         status: z.enum(['draft', 'published']).default('published'),
       }),
     }),
+    experiences: defineCollection({
+      label: 'Expériences professionnelles',
+      schema: z.object({
+        title: z.string().min(1),
+        order: z.number().int().nonnegative(),
+        org: fields.textarea(),
+        sub: z.string(),
+        period: z.string(),
+        intro: fields.textarea().optional(),
+        missions: z.array(z.string().min(1)).min(1),
+        status: z.enum(['draft', 'published']).default('published'),
+      }),
+    }),
   },
 })
